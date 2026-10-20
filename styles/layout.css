@@ -86,6 +86,8 @@ body{
 /* ---------- 层 ---------- */
 .dialog-layer{position:absolute; inset:0; pointer-events:none; z-index:var(--z-dialog)}
 .dialog-layer>*{pointer-events:auto}
+/* 对话框本体底色：皮肤把背景拆到 head/body 上，foot 与圆角处没有 → 会透出后面的列表（实测） */
+.dialog{background:#fff; box-shadow:0 12px 28px rgba(16,24,40,.18), 0 2px 6px rgba(16,24,40,.10)}
 .toast-layer{position:absolute; right:18px; bottom:18px; display:flex; flex-direction:column; gap:6px; z-index:var(--z-toast); pointer-events:none}
 
 /* ---------- 任务栏 ---------- */

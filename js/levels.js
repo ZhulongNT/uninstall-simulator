@@ -98,12 +98,20 @@
     if (b === 'cancel') return;
     if (reasonVal === '请选择') { UI.toast('请选择原因后才能继续'); return; }
 
-    const c = await UI.openDialog({
+    const pendingProgress = UI.openDialog({
       title: '正在卸载',
       closable: false,
-      html: '<p>正在移除 630安全卫士…</p><div class="progress"><i style="width:99%"></i></div><p style="font-size:11px;color:#999">剩余 1 个文件</p>',
+      html: '<p>正在移除 630安全卫士…</p><div class="progress"><i style="width:99%"></i></div>' +
+            '<p id="stuck-tip" style="font-size:11px;color:#999">剩余 1 个文件</p>',
       buttons: [{ id: 'ok', label: '强制结束', kind: 'ghost' }],
     });
+    /* 进度是假的：永远停在 99%。4 秒后给出"已无响应"的提示，避免玩家干等。
+       想继续只有强制结束（代价：污染 +20 = 残留文件） */
+    setTimeout(() => {
+      const tip = document.querySelector('#stuck-tip');
+      if (tip) tip.textContent = '剩余 1 个文件 · 进度已无响应（唯一出口：强制结束，会留下残留）';
+    }, 4000);
+    const c = await pendingProgress;
     if (c === 'ok') window.Game.addPollution(20);
 
     await UI.openDialog({
