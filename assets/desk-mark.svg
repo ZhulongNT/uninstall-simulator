@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 232" width="420" height="232">
+  <g fill="none" stroke="#1e4a72" stroke-width="3" opacity=".14">
+    <rect x="26" y="18" width="72" height="72" rx="10"/>
+    <rect x="26" y="118" width="72" height="72" rx="10"/>
+    <rect x="316" y="18" width="72" height="72" rx="10"/>
+    <rect x="316" y="118" width="72" height="72" rx="10"/>
+  </g>
+  <g fill="#1e4a72" opacity=".13" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-weight="700" text-anchor="middle">
+    <text x="62" y="68" font-size="34">630</text>
+    <text x="352" y="68" font-size="30">加速</text>
+    <text x="352" y="168" font-size="30">体检</text>
+  </g>
+  <g fill="#1e4a72" opacity=".11" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="19" font-weight="700" text-anchor="middle" letter-spacing="2">
+    <text x="62" y="150">我的</text>
+    <text x="62" y="174">电脑</text>
+    <text transform="rotate(-9 210 116)" x="210" y="124">已保护 1024 天 · 电脑健康分 59</text>
+  </g>
+</svg>

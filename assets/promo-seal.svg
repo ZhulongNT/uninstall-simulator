@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <radialGradient id="g" cx="38%" cy="30%" r="75%">
+      <stop offset="0" stop-color="#ffd34d"/>
+      <stop offset="2" stop-color="#ffd34d" stop-opacity="1"/>
+      <stop offset="55%" stop-color="#ff9a00"/>
+      <stop offset="100%" stop-color="#e8500a"/>
+    </radialGradient>
+  </defs>
+  <circle cx="60" cy="60" r="58" fill="url(#g)" stroke="#fff6d5" stroke-width="3"/>
+  <circle cx="60" cy="60" r="49" fill="none" stroke="#fff3c2" stroke-width="1.5" stroke-dasharray="4 5" opacity=".85"/>
+  <g fill="#fff" font-family="'Microsoft YaHei','PingFang SC',sans-serif" text-anchor="middle">
+    <text x="60" y="46" font-size="17" font-weight="700">100%</text>
+    <text x="60" y="70" font-size="20" font-weight="700">中奖</text>
+    <text x="60" y="88" font-size="11" letter-spacing="1">好运天天见</text>
+  </g>
+  <path d="M60 12 l3.4 7.6 8.2 1-6 5.6 1.6 8.1L60 30.5 52.8 34.3l1.6-8.1-6-5.6 8.2-1z" fill="#fff" opacity=".9"/>
+</svg>
