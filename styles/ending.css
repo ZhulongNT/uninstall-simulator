@@ -23,3 +23,7 @@
 .end-card__btn:hover{background:linear-gradient(180deg,#6fbcf9,#3d97f3)}
 .end-card__btn--ghost{border-color:#c3ccd8; background:linear-gradient(180deg,#fff,#eef2f7); color:#3d4652}
 @media (max-width:520px){ .end-card{width:calc(100vw - 24px)} .end-card__body{padding:14px 14px 4px} }
+
+/* 皮肤层可能用 !important 锁死 .dialog--ad 的定位/transform（见 components.css 注释）。
+   框架保留唯一合法错位通道：内联自定义属性 --ad-shift，皮肤层不得覆盖本规则。 */
+.dialog--ad{transform:var(--ad-shift, none) !important}

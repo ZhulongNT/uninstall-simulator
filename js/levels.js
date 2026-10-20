@@ -36,7 +36,8 @@
     el.style.right = (24 + _n * 18) + 'px';
     el.style.bottom = (24 + _n * 46) + 'px';
     el.style.zIndex = 100 + _n;
-    el.style.transform = 'none';
+    /* 皮肤可能用 !important 锁死 inset，transform 不受影响：扇形错位，保证每个窗都能被关掉 */
+    el.style.setProperty('--ad-shift', 'translate(' + (-18 * _n) + 'px,' + (-46 * _n) + 'px)');
     el.style.width = '300px';
     el.innerHTML = `
       <div class="dialog__head dialog__head--accent">
