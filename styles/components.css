@@ -168,6 +168,9 @@
 
 /* ---------- 5. 弹窗：蓝色标题栏 / 重阴影 / 圆角 10px ---------- */
 .dialog{
+  /* 注意：这里不能设 display:flex/flex-direction —— 上面 .dialog__foot{flex:0 0 auto}
+     那条声明会被 flex 容器借用，脚部会变成竖向 flex item，按钮排成竖列。
+     弹窗保持 block；脚部用 width:100% 撑满即可。 */
   position:fixed; z-index:2;
   inset:0 !important; margin:auto !important;
   width:min(420px,88vw); height:fit-content; max-height:calc(100vh - 32px);
@@ -175,6 +178,10 @@
   border:1px solid #9aabbd; border-radius:var(--r-lg);
   box-shadow:var(--sh-dialog), 0 0 0 1px rgba(255,255,255,.55) inset;
   animation:sk-pop .18s var(--sk-ease);
+}
+.dialog__foot{
+  display:flex; align-items:center; flex-wrap:wrap;   /* 必须自带 display:flex，否则 justify/gap 全失效 */
+  width:100%;                                        /* 撑满弹窗宽度，按钮才能从右往左排 */
 }
 .dialog__head{
   padding:9px 10px; font-size:var(--fs-sm); font-weight:700;
@@ -230,12 +237,17 @@
 
 /* ---------- 5b. 挽留弹窗：大按钮“再想想” / 小字“继续卸载” ----------
    由 JS 生成的 class 判定：脚部同时含 .btn--primary 与 .btn--tiny。
-   视觉落差：主按钮加大加宽、带呼吸光晕；卸载入口退成灰小字。 */
-/* 两份声明：不支持 :has() 的浏览器走后半段（同样成立，卸载入口依旧弱化） */
-.dialog .dialog__foot{justify-content:flex-end; gap:0; padding-top:6px}
+   视觉落差：主按钮加大加宽、带呼吸光晕；卸载入口退成灰小字。
+   间距规则（P0-1）：脚部基础 gap 12px；.btn--primary 与 .btn--tiny 相邻 ≥16px；
+   两个按钮以中线对齐（align-items:center），不再用 margin:auto 把大按钮推到贴边。 */
+.dialog .dialog__foot{
+  justify-content:flex-end; align-items:center;
+  gap:12px;              /* 基础间距，任何组合都不会低于这个值 */
+  padding-top:6px;
+}
 .dialog .dialog__foot .btn--primary{
-  order:1; flex:1 1 auto; max-width:340px; min-width:150px; padding:10px 24px;
-  margin:0 20px 0 auto;
+  order:1; flex:0 1 auto; min-width:150px; max-width:340px; padding:10px 24px;
+  margin:0;
   font-size:var(--fs-md); letter-spacing:.1em; border-radius:3px;
   animation:sk-breathe 2.6s ease-in-out infinite;
 }
@@ -243,13 +255,21 @@
 .dialog .dialog__foot .btn--tiny,
 .dialog__foot:has(.btn--tiny)>.btn--tiny{
   order:2; flex:0 0 auto; align-self:center;
-  font-size:var(--fs-xxs); color:var(--c-text-faint); padding:4px 2px; margin:0 4px 0 0;
+  font-size:var(--fs-xxs); color:var(--c-text-faint); padding:4px 2px; margin:0;
   letter-spacing:.04em; border-color:transparent; white-space:nowrap;
+}
+/* 大/小按钮相邻时把间距抬到 16px：tiny 在右（挽留弹窗）、tiny 在左（原因弹窗）都要覆盖。
+   注意 gap 本身不会让相邻元素重叠，这里只加不减（min-gap 语义）。 */
+.dialog .dialog__foot .btn--primary + .btn--tiny,
+.dialog .dialog__foot .btn--tiny + .btn--primary{
+  margin-left:4px;       /* 12px gap + 4px = 16px */
 }
 .dialog .dialog__foot .btn--tiny:hover,
 .dialog__foot:has(.btn--tiny)>.btn--tiny:hover{
   color:#5c6772; background:none; border-color:transparent; text-decoration:underline; text-underline-offset:2px;
 }
+/* 进度弹窗只有一颗按钮，紧凑一点即可（局部处理，不污染其它弹窗） */
+.dialog--progress .dialog__foot{gap:12px}
 /* 广告弹窗的脚部只有普通按钮，复位成右对齐 */
 .dialog--ad .dialog__foot{justify-content:flex-end; gap:6px}
 .dialog--ad .dialog__foot .btn--primary{order:0; flex:0 0 auto; max-width:none; padding:6px 16px; font-size:var(--fs-sm); letter-spacing:.04em}
@@ -400,7 +420,16 @@
   /* 固定栏位宽：不设的话 #app 的自动列宽会取内容的 min-content，
      而 .hud__task 的 nowrap 让该值（约 780px）远大于视口，整页横向溢出 */
   #app{grid-template-columns:minmax(0,100%)}
-  .hud__meters{min-width:0; overflow:hidden}
+  /* 仪表盘在 480 下会被 nowrap 的 hud__task 挤出视口右缘，压缩掉进度条只留标签+数值 */
+  .hud__meters{min-width:0; overflow:hidden; gap:10px; flex:0 1 auto}
+  .hud{gap:10px}
+  .hud__task{min-width:0; flex:1 1 0}
+  .meter__bar{display:none}
+  .meter{gap:4px}
+  /* 角标在窄屏会盖住“立即体检”按钮（::after 伪元素属于弹窗本体，不参与 flex 收缩）：
+     缩到 8px 并上移贴住标题栏下沿，命中区完整让给按钮 */
+  .dialog--ad::after{font-size:8px; right:-40px; top:26px; padding:2px 34px 3px}
+  .dialog--ad .dialog__head::after{right:34px; font-size:8px}
   .win__body{grid-template-columns:1fr}
   .side{display:none}
   .app-row{grid-template-columns:30px 1fr auto; min-height:44px}
@@ -413,8 +442,13 @@
   .dialog--ad .dialog__body{padding:56px 10px 10px 88px; background-size:64px 64px; background-position:10px 16px}
   .dialog--ad::after{font-size:9px; right:-34px; top:30px}
   .dialog__foot{padding:10px 12px 12px}
-  .dialog__foot:has(.btn--tiny){gap:4px}
-  .dialog__foot:has(.btn--tiny) .btn--primary{min-width:0; flex:1 1 120px; padding:9px 12px; font-size:var(--fs-sm)}
+  /* 窄屏：允许换行，但行/列间距保持 ≥12px，大+小相邻 ≥16px */
+  .dialog__foot{gap:12px; row-gap:12px}
+  .dialog__foot:has(.btn--tiny){gap:12px; row-gap:12px}
+  /* 主按钮不靠 flex 撑宽（撑宽会在窄屏把小字压到换行），改用 padding 保持体量 */
+  .dialog__foot:has(.btn--tiny) .btn--primary{min-width:0; flex:0 0 auto; padding:9px 20px; font-size:var(--fs-sm)}
+  .dialog .dialog__foot .btn--primary + .btn--tiny,
+  .dialog .dialog__foot .btn--tiny + .btn--primary{margin-left:4px}
   .desk-icon{width:72px}
   .toast-layer{right:10px; bottom:10px}
   .toast{max-width:74vw; padding-right:10px}
