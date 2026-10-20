@@ -1,0 +1,25 @@
+/* ending.css —— 结算卡（客服评分风格），框架层，NPC 不改 */
+.end-layer{position:fixed; inset:0; z-index:9999; display:flex; align-items:center; justify-content:center;
+  background:rgba(8,12,20,.62); backdrop-filter:blur(2px); animation:endIn .22s ease-out}
+@keyframes endIn{from{opacity:0}to{opacity:1}}
+.end-card{width:420px; max-width:calc(100vw - 32px); background:#fff; border-radius:3px; overflow:hidden;
+  box-shadow:0 18px 60px rgba(0,0,0,.45); font:13px/1.7 var(--f-ui,"Microsoft YaHei",sans-serif); color:#2b3340}
+.end-card__bar{background:linear-gradient(180deg,#5aa9f2,#2b8cf0 46%,#1f6fd0); color:#fff; padding:9px 14px;
+  font-weight:700; font-size:13px; letter-spacing:.5px; border-bottom:2px solid #1961b8}
+.end-card__body{padding:18px 20px 6px}
+.end-card__body h2{margin:0 0 6px; font-size:17px; color:#1f2a37}
+.end-card.is-win h2::before{content:"✔ "; color:#2fae62}
+.end-card.is-fail h2::before{content:"✖ "; color:#e33b3b}
+.end-card__text{margin:0 0 14px; color:#4a5563}
+.end-card__stats{list-style:none; margin:0 0 4px; padding:12px 14px; background:#f4f7fb; border:1px solid #e2e9f2; border-radius:2px}
+.end-card__stats li{display:flex; justify-content:space-between; padding:3px 0; border-bottom:1px dashed #dde5ef}
+.end-card__stats li:last-child{border-bottom:0}
+.end-card__stats b{color:#1f6fd0}
+.end-card__stars{margin:12px 0 2px; color:#f0a020; font-size:18px; letter-spacing:3px}
+.end-card__hint{font-size:11px; color:#98a2b0; margin:2px 0 6px}
+.end-card__foot{display:flex; justify-content:flex-end; gap:8px; padding:6px 20px 18px}
+.end-card__btn{border:1px solid #1f6fd0; background:linear-gradient(180deg,#59adf7,#2b8cf0); color:#fff;
+  font:13px/1.4 var(--f-ui,"Microsoft YaHei",sans-serif); padding:7px 20px; border-radius:2px; cursor:pointer}
+.end-card__btn:hover{background:linear-gradient(180deg,#6fbcf9,#3d97f3)}
+.end-card__btn--ghost{border-color:#c3ccd8; background:linear-gradient(180deg,#fff,#eef2f7); color:#3d4652}
+@media (max-width:520px){ .end-card{width:calc(100vw - 24px)} .end-card__body{padding:14px 14px 4px} }

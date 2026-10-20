@@ -68,6 +68,36 @@
     setTimeout(() => t.remove(), ms || 2200);
   }
 
+  /* ---------- 结算卡：客服评分风 ---------- */
+  function showEnd(kind, text) {
+    if ($('.end-layer')) return;
+    const s = window.Game.state;
+    const layerEl = document.createElement('div');
+    layerEl.className = 'end-layer';
+    layerEl.innerHTML =
+      '<div class="end-card ' + (kind === 'win' ? 'is-win' : 'is-fail') + '" role="dialog" aria-modal="true">' +
+        '<div class="end-card__bar">远程支持 · 服务评价</div>' +
+        '<div class="end-card__body">' +
+          '<h2>' + (kind === 'win' ? '这次搞定了' : '这次没搞定') + '</h2>' +
+          '<p class="end-card__text">' + text + '</p>' +
+          '<ul class="end-card__stats">' +
+            '<li><span>客户信任</span><b>' + s.trust + ' / ' + window.Game.MAX_TRUST + '</b></li>' +
+            '<li><span>系统污染</span><b>' + s.pollution + '%</b></li>' +
+            '<li><span>残留弹窗</span><b>' + s.popups + ' 个</b></li>' +
+          '</ul>' +
+          '<div class="end-card__stars">' + (kind === 'win' ? '★★★★★' : '★★☆☆☆') + '</div>' +
+          '<p class="end-card__hint">' + (kind === 'win'
+              ? '阿姨已把锦旗拍照发到了家族群。'
+              : '阿姨：算了，我还是找楼下修电脑的小王吧。') + '</p>' +
+        '</div>' +
+        '<div class="end-card__foot"><button class="end-card__btn" type="button">再来一单</button></div>' +
+      '</div>';
+    document.body.appendChild(layerEl);
+    layerEl.querySelector('.end-card__btn').addEventListener('click', () => location.reload());
+  }
+  window.addEventListener('game:win', (e) => showEnd('win', e.detail.text));
+  window.addEventListener('game:fail', (e) => showEnd('fail', e.detail.text));
+
   window.UI = { openDialog, toast, updateHUD };
   window.addEventListener('game:change', updateHUD);
   document.addEventListener('DOMContentLoaded', updateHUD);
