@@ -56,6 +56,10 @@
         if (id === '__close') { el.remove(); resolve('__close'); return; }
         pick(id);
       });
+      /* 关卡可要求"到点自动收口"（耐心等待型解法） */
+      if (opts.autoClose && opts.autoClose.ms) {
+        setTimeout(() => { if (el.isConnected) pick(opts.autoClose.id || '__auto'); }, opts.autoClose.ms);
+      }
       updateHUD();
     });
   }

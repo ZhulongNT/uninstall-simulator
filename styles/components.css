@@ -278,6 +278,7 @@
 
 /* ---------- 6. 广告弹窗：右下角 300px 抽奖气质 ---------- */
 .dialog--ad{
+  overflow:hidden;  /* 角标/装饰一律不许漏到卡外 */
   left:auto; top:auto; right:24px; bottom:24px;
   width:300px; height:auto; max-height:calc(100vh - 24px); position:fixed;
   inset:auto 24px 24px auto !important;  /* 压过 JS 写入的 right/bottom */
@@ -300,11 +301,13 @@
 }
 /* 闪烁角标：纯 CSS 伪元素挂在弹窗上，不碰 DOM */
 .dialog--ad::after{
-  content:"100%中奖"; position:absolute; right:-30px; top:34px; z-index:3;
-  padding:3px 30px 4px; font-size:10px; font-weight:700; letter-spacing:.08em;
-  color:#fff; background:#e8332a; pointer-events:none;
-  transform:rotate(45deg); transform-origin:center;
-  box-shadow:0 2px 6px rgba(180,20,10,.45);
+  /* 之前是 right:-30px + rotate(45deg)：贴在卡片外侧斜角，会压住右上角关闭键、越出卡边
+     （用户截图指出“ribbon 未绑定”）。改为卡内标签：不进头部、不压 ×、不被裁 */
+  content:"100%中奖"; position:absolute; right:10px; top:34px; z-index:4;
+  padding:2px 7px 3px; font-size:10px; font-weight:700; letter-spacing:.04em;
+  color:#fff; background:#e8332a; pointer-events:none; border-radius:2px;
+  transform:none;
+  box-shadow:0 2px 6px rgba(180,20,10,.35);
   animation:sk-blink 1.3s steps(1,end) infinite;
 }
 .dialog--ad .dialog__body{

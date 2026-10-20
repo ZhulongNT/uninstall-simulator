@@ -6,7 +6,7 @@
     { name: '630安全卫士', ver: '12.0.0.1632', size: '286MB', icon: '🛡', self: true },
     { name: '630浏览器', ver: '9.3.1', size: '412MB', icon: '🌐' },
     { name: '630软件管家', ver: '6.0.2', size: '98MB', icon: '📦' },
-    { name: '2345看图王', ver: '8.1', size: '56MB', icon: '🖼' },
+    { name: '5432看图王', ver: '8.1', size: '56MB', icon: '🖼' },
     { name: '速压压缩', ver: '5.5', size: '34MB', icon: '🗜' },
   ];
 
@@ -101,17 +101,26 @@
     const pendingProgress = UI.openDialog({
       title: '正在卸载',
       closable: false,
-      html: '<p>正在移除 630安全卫士…</p><div class="progress"><i style="width:99%"></i></div>' +
-            '<p id="stuck-tip" style="font-size:11px;color:#999">剩余 1 个文件</p>',
-      buttons: [{ id: 'ok', label: '强制结束', kind: 'ghost' }],
+      /* 解法 B：耐心有回报。10 秒走完自动收口，不掉污染；
+         "强制结束"仍可选，但那是解法 A，代价污染 +20。别真的恶心玩家。 */
+      html: '<p>正在移除 630安全卫士…</p><div class="progress"><i id="prog-bar" style="width:0%"></i></div>' +
+            '<p id="stuck-tip" style="font-size:11px;color:#999">剩余 1 个文件 · 让它自己跑完（约 10 秒）</p>',
+      buttons: [{ id: 'ok', label: '强制结束（会留残留）', kind: 'ghost' }],
+      autoClose: { ms: 10000, id: 'auto' },
     });
-    /* 进度是假的：永远停在 99%。4 秒后给出"已无响应"的提示，避免玩家干等。
-       想继续只有强制结束（代价：污染 +20 = 残留文件） */
-    setTimeout(() => {
+    const dur = 10000, t0 = Date.now();
+    const iv = setInterval(() => {
+      const bar = document.querySelector('#prog-bar');
+      if (!bar || !bar.isConnected) { clearInterval(iv); return; }
+      const k = Math.min(1, (Date.now() - t0) / dur);
+      bar.style.width = (k * 100).toFixed(1) + '%';
       const tip = document.querySelector('#stuck-tip');
-      if (tip) tip.textContent = '剩余 1 个文件 · 进度已无响应（唯一出口：强制结束，会留下残留）';
-    }, 4000);
+      if (tip) tip.textContent = k >= 0.995 ? '就快好了…' :
+        '剩余 1 个文件 · 让它自己跑完（约 ' + Math.max(1, Math.ceil((1 - k) * 10)) + ' 秒）';
+      if (k >= 1) clearInterval(iv);
+    }, 100);
     const c = await pendingProgress;
+    if (c === 'auto') UI.toast('耐心有回报：一个文件都没残留');
     if (c === 'ok') window.Game.addPollution(20);
 
     await UI.openDialog({
