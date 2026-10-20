@@ -1,0 +1,48 @@
+/* ============================================================
+   tokens.css —— 设计变量（锁定，NPC 不要改本文件）
+   全部尺寸/颜色经由变量，NPC 只改 components.css 即可换皮
+   ============================================================ */
+:root{
+  /* 品牌色：国产安全软件标准蓝 + 促销橙 */
+  --c-brand:        #2b8cf0;
+  --c-brand-dark:   #1a6fd0;
+  --c-brand-light:  #e8f3ff;
+  --c-accent:       #ff7a00;
+  --c-accent-dark:  #e56a00;
+  --c-danger:       #e33b3b;
+  --c-ok:           #2fae62;
+
+  /* 中性色 */
+  --c-bg:           #f4f6f9;
+  --c-surface:      #ffffff;
+  --c-surface-2:    #fafbfc;
+  --c-border:       #dfe3e8;
+  --c-border-strong:#c9ced6;
+  --c-text:         #333333;
+  --c-text-sub:     #888888;
+  --c-text-faint:   #b8bdc4;   /* 用于“透明卸载键” */
+  --c-wall:         #d9e6f2;
+
+  /* 字体：故意混用，营造国产软件拼贴感 */
+  --f-ui:  "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --f-old: "SimSun", "宋体", serif;      /* 老式向导页 */
+  --f-num: "Tahoma", "Arial", sans-serif;
+
+  /* 字号阶梯 */
+  --fs-xxs: 9px;    /* 微小/透明按钮 */
+  --fs-xs:  11px;
+  --fs-sm:  12px;
+  --fs-md:  13px;
+  --fs-lg:  16px;
+  --fs-xl:  20px;
+
+  /* 间距 / 圆角 / 阴影 */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px;  --sp-4: 16px;  --sp-5: 24px;
+  --r-sm: 3px;  --r-md: 6px;  --r-lg: 10px;
+  --sh-win:   0 8px 32px rgba(20,40,70,.28);
+  --sh-dialog:0 12px 40px rgba(0,0,0,.35);
+  --sh-btn:   inset 0 1px 0 rgba(255,255,255,.35), 0 1px 2px rgba(0,0,0,.12);
+
+  /* 层级 */
+  --z-win: 10; --z-dialog: 100; --z-toast: 200;
+}

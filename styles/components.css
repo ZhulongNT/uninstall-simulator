@@ -1,0 +1,63 @@
+/* ============================================================
+   components.css —— NPC 主战场
+   ------------------------------------------------------------
+   只允许改本文件（可新建 styles/*.css 但必须在 index.html 里引用）。
+   禁止改 tokens.css / layout.css / index.html 的 DOM 结构与 id。
+   必须支持：1326x820 与 480x800（移动端）两种视口。
+   详细验收标准见 docs/UI_SPEC.md
+   ============================================================ */
+
+/* ---------- 1. 窗口标题栏皮肤 ---------- */
+.win__titlebar{background:linear-gradient(180deg,#4aa3ff 0%,var(--c-brand) 55%,var(--c-brand-dark) 100%)}
+
+/* ---------- 2. 侧边栏 ---------- */
+.side{background:var(--c-surface-2)}
+.side__item.is-active{background:var(--c-brand-light); color:var(--c-brand-dark)}
+
+/* ---------- 3. 软件列表行 ---------- */
+.app-row{
+  display:grid; grid-template-columns:36px 1fr auto; align-items:center; gap:10px;
+  padding:8px 14px; border-bottom:1px dashed #eef1f4; font-size:var(--fs-sm);
+}
+.app-row__icon{width:32px; height:32px; border-radius:var(--r-sm); display:grid; place-items:center; font-size:16px}
+.app-row__meta{min-width:0}
+.app-row__name{font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.app-row__sub{font-size:var(--fs-xxs); color:var(--c-text-sub)}
+.app-row__actions{display:flex; gap:6px; align-items:center}
+
+/* ---------- 4. 按钮体系 ---------- */
+.btn{
+  border:1px solid var(--c-border-strong); background:linear-gradient(180deg,#fff,#f2f4f7);
+  color:#3d4652; padding:4px 12px; border-radius:var(--r-sm); font:var(--fs-xs)/1.6 var(--f-ui);
+  cursor:pointer; box-shadow:var(--sh-btn);
+}
+.btn:hover{border-color:#9fb3c8}
+.btn--primary{border-color:var(--c-brand-dark); background:linear-gradient(180deg,#5cb0ff,var(--c-brand)); color:#fff; font-weight:600}
+.btn--ghost{border-color:transparent; background:transparent; color:var(--c-text-sub); box-shadow:none}
+/* 微小 / 半透明“卸载”入口（核心玩法） */
+.btn--tiny{font-size:var(--fs-xxs); padding:1px 6px; color:var(--c-text-faint); border-color:transparent; background:none; box-shadow:none; opacity:.75}
+.btn--tiny:hover{color:#8d949c; text-decoration:underline}
+
+/* ---------- 5. 弹窗 ---------- */
+.dialog{
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:min(420px,88vw); background:var(--c-surface); border:1px solid var(--c-border-strong);
+  border-radius:var(--r-lg); box-shadow:var(--sh-dialog); overflow:hidden;
+}
+.dialog__head{display:flex; align-items:center; gap:8px; padding:8px 12px; color:#fff; font-size:var(--fs-sm); font-weight:600}
+.dialog__close{margin-left:auto; background:none; border:0; color:#fff; opacity:.8; font-size:15px; cursor:pointer}
+.dialog__body{padding:18px 18px 14px; font-size:var(--fs-md); color:#444; line-height:1.75}
+.dialog__body p{margin:0 0 8px}
+.dialog__body .em{color:var(--c-danger); font-weight:600}
+.dialog__foot{display:flex; gap:10px; justify-content:flex-end; padding:10px 16px 16px; flex-wrap:wrap}
+
+/* ---------- 6. Toast ---------- */
+.toast{background:rgba(30,36,46,.92); color:#fff; padding:7px 12px; border-radius:var(--r-md); font-size:var(--fs-xs); box-shadow:0 4px 14px rgba(0,0,0,.2)}
+
+/* ---------- 7. 移动端 ---------- */
+@media (max-width:560px){
+  .win{width:96vw; height:78vh; left:50%; top:50%}
+  .win__body{grid-template-columns:1fr}
+  .side{display:none}
+  .app-row{grid-template-columns:30px 1fr auto}
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uninstall Simulator · 远程技术支持</title>
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/layout.css">
+<link rel="stylesheet" href="styles/components.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud" class="hud">
+    <div class="hud__brand">UNINSTALL <span>SIMULATOR</span></div>
+    <div class="hud__meters">
+      <div class="meter" data-meter="trust"><label>客户信任</label><div class="meter__bar"><i></i></div><b>5</b></div>
+      <div class="meter" data-meter="pollution"><label>系统污染</label><div class="meter__bar"><i></i></div><b>0</b></div>
+      <div class="meter" data-meter="popups"><label>弹窗</label><b>0</b></div>
+    </div>
+    <div class="hud__task">任务：帮阿姨关掉广告，并卸载“630安全卫士”</div>
+  </header>
+
+  <main id="desktop" class="desktop">
+    <div class="wallpaper" aria-hidden="true"></div>
+
+    <div class="desk-icons">
+      <button class="desk-icon" data-open="this-pc"><span class="desk-icon__img">🖥</span>此电脑</button>
+      <button class="desk-icon" data-open="recycle"><span class="desk-icon__img">🗑</span>回收站</button>
+      <button class="desk-icon" data-open="guard"><span class="desk-icon__img">🛡</span>630安全卫士</button>
+    </div>
+
+    <section id="client-window" class="win" aria-label="630安全卫士">
+      <div class="win__titlebar">
+        <span class="win__icon">🛡</span>
+        <span class="win__title">630安全卫士 - 软件管家</span>
+        <div class="win__ctrls">
+          <button class="win__btn" data-act="min" title="最小化">—</button>
+          <button class="win__btn" data-act="max" title="最大化">□</button>
+          <button class="win__btn win__btn--close" data-act="close" title="关闭">×</button>
+        </div>
+      </div>
+      <div class="win__body">
+        <aside class="side">
+          <div class="side__item is-active">软件卸载</div>
+          <div class="side__item">垃圾清理</div>
+          <div class="side__item">弹窗拦截</div>
+          <div class="side__item">系统修复</div>
+          <div class="side__badge">今日已拦截 3 次</div>
+        </aside>
+        <div class="panel">
+          <div class="panel__head">
+            <span>共 43 款软件，占用 12.82GB</span>
+            <span class="panel__hint" id="hint-slot">建议定期清理</span>
+          </div>
+          <ul id="app-list" class="app-list"><!-- js 渲染 --></ul>
+        </div>
+      </div>
+      <div class="win__status"><span id="status-text">就绪</span><span>已保护 1024 天</span></div>
+    </section>
+
+    <div id="dialog-layer" class="dialog-layer" aria-live="polite"></div>
+    <div id="toast-layer" class="toast-layer"></div>
+  </main>
+
+  <footer id="taskbar" class="taskbar">
+    <button class="taskbar__start" data-open="start">⊞ 开始</button>
+    <div class="taskbar__apps"><button class="taskbar__app">🛡 630安全卫士</button></div>
+    <div class="taskbar__tray"><span id="clock">10:24</span></div>
+  </footer>
+</div>
+<script src="js/state.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/levels.js"></script>
+</body>
+</html>

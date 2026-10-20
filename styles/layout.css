@@ -1,0 +1,97 @@
+/* ============================================================
+   layout.css —— 骨架布局（锁定，NPC 不要改本文件）
+   只允许通过 components.css 覆盖视觉，不得改变选择器结构
+   ============================================================ */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:#0e1116; color:var(--c-text);
+  font:var(--fs-sm)/1.5 var(--f-ui); overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+#app{display:grid; grid-template-rows:44px 1fr 40px; height:100vh; width:100vw}
+
+/* ---------- HUD ---------- */
+.hud{
+  display:flex; align-items:center; gap:var(--sp-5);
+  padding:0 var(--sp-4); background:#12161d; color:#cfd6e0;
+  border-bottom:1px solid #1f2630; font-size:var(--fs-xs); user-select:none;
+}
+.hud__brand{font-weight:700; letter-spacing:.12em; color:#7fc4ff; font-size:11px}
+.hud__brand span{color:#4a5c72; font-weight:400}
+.hud__meters{display:flex; gap:var(--sp-4); align-items:center}
+.meter{display:flex; align-items:center; gap:var(--sp-2)}
+.meter label{color:#8592a3; font-size:10px; white-space:nowrap}
+.meter b{font-family:var(--f-num); color:#e8eef7; min-width:14px; text-align:right}
+.meter__bar{width:88px; height:5px; background:#232c38; border-radius:3px; overflow:hidden}
+.meter__bar i{display:block; height:100%; width:100%; background:var(--c-ok); transition:width .25s}
+.meter[data-meter="pollution"] .meter__bar i{width:0; background:var(--c-danger)}
+.hud__task{margin-left:auto; color:#8592a3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+
+/* ---------- 桌面 ---------- */
+.desktop{position:relative; overflow:hidden; background:var(--c-wall)}
+.wallpaper{
+  position:absolute; inset:0;
+  background:
+    radial-gradient(1200px 600px at 20% 10%, #ffffff 0%, transparent 60%),
+    linear-gradient(160deg,#cfe3f5 0%,#a8c8e6 55%,#8fb4d8 100%);
+}
+.desk-icons{position:absolute; left:14px; top:14px; display:flex; flex-direction:column; gap:6px}
+.desk-icon{
+  width:84px; padding:8px 4px; border:1px solid transparent; border-radius:var(--r-sm);
+  background:none; color:#1e3a56; font:11px/1.3 var(--f-ui); text-align:center; cursor:pointer;
+}
+.desk-icon:hover{background:rgba(255,255,255,.35); border-color:rgba(255,255,255,.7)}
+.desk-icon__img{display:block; font-size:26px; line-height:1.2}
+
+/* ---------- 窗口 ---------- */
+.win{
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:min(760px,86vw); height:min(470px,74vh);
+  display:flex; flex-direction:column;
+  background:var(--c-surface); border:1px solid var(--c-border-strong);
+  border-radius:var(--r-md); box-shadow:var(--sh-win); overflow:hidden; z-index:var(--z-win);
+}
+.win.is-min{display:none}
+.win__titlebar{
+  display:flex; align-items:center; gap:var(--sp-2); height:34px; flex:0 0 34px;
+  padding:0 6px 0 10px; color:#fff; user-select:none;
+}
+.win__icon{font-size:14px}
+.win__title{font-size:var(--fs-sm); font-weight:600}
+.win__ctrls{margin-left:auto; display:flex; gap:2px}
+.win__btn{
+  width:30px; height:24px; border:0; border-radius:2px; cursor:pointer;
+  background:transparent; color:inherit; font-size:13px; line-height:1;
+}
+.win__btn:hover{background:rgba(255,255,255,.22)}
+.win__btn--close:hover{background:var(--c-danger)}
+.win__body{flex:1; display:grid; grid-template-columns:132px 1fr; min-height:0}
+.side{padding:var(--sp-2); border-right:1px solid var(--c-border); display:flex; flex-direction:column; gap:2px}
+.side__item{padding:8px 10px; border-radius:var(--r-sm); font-size:var(--fs-sm); color:#4a5560; cursor:pointer}
+.side__item.is-active{font-weight:600}
+.side__badge{margin-top:auto; font-size:10px; color:var(--c-text-sub); padding:6px 10px}
+.panel{display:flex; flex-direction:column; min-width:0}
+.panel__head{
+  display:flex; justify-content:space-between; align-items:baseline; gap:var(--sp-2);
+  padding:10px 14px; font-size:var(--fs-sm); color:#5a6572; border-bottom:1px solid var(--c-border);
+}
+.panel__hint{font-size:var(--fs-xs); color:var(--c-text-sub)}
+.app-list{list-style:none; margin:0; padding:6px 0; overflow:auto; flex:1}
+.win__status{
+  display:flex; justify-content:space-between; padding:4px 10px;
+  font-size:var(--fs-xs); color:var(--c-text-sub); border-top:1px solid var(--c-border);
+}
+
+/* ---------- 层 ---------- */
+.dialog-layer{position:absolute; inset:0; pointer-events:none; z-index:var(--z-dialog)}
+.dialog-layer>*{pointer-events:auto}
+.toast-layer{position:absolute; right:18px; bottom:18px; display:flex; flex-direction:column; gap:6px; z-index:var(--z-toast); pointer-events:none}
+
+/* ---------- 任务栏 ---------- */
+.taskbar{display:flex; align-items:center; gap:var(--sp-2); padding:0 8px; background:#1b2029; color:#dfe6ef; font-size:var(--fs-xs)}
+.taskbar__start,.taskbar__app{
+  border:0; background:transparent; color:inherit; font:inherit; padding:7px 10px; border-radius:3px; cursor:pointer;
+}
+.taskbar__start:hover,.taskbar__app:hover{background:rgba(255,255,255,.12)}
+.taskbar__tray{margin-left:auto; font-family:var(--f-num); padding-right:6px}

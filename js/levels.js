@@ -1,0 +1,141 @@
+/* levels.js —— 关卡数据与流程（可改，但请保留函数名与数据字段） */
+(function () {
+  const $ = (s) => document.querySelector(s);
+
+  const APPS = [
+    { name: '630安全卫士', ver: '12.0.0.1632', size: '286MB', icon: '🛡', self: true },
+    { name: '630浏览器', ver: '9.3.1', size: '412MB', icon: '🌐' },
+    { name: '630软件管家', ver: '6.0.2', size: '98MB', icon: '📦' },
+    { name: '2345看图王', ver: '8.1', size: '56MB', icon: '🖼' },
+    { name: '速压压缩', ver: '5.5', size: '34MB', icon: '🗜' },
+  ];
+
+  function renderList() {
+    const ul = $('#app-list');
+    ul.innerHTML = APPS.map((a, i) => `
+      <li class="app-row" data-i="${i}">
+        <span class="app-row__icon">${a.icon}</span>
+        <div class="app-row__meta">
+          <div class="app-row__name">${a.name}</div>
+          <div class="app-row__sub">版本 ${a.ver} · ${a.size}</div>
+        </div>
+        <div class="app-row__actions">
+          ${a.self
+            ? '<button class="btn btn--tiny" id="real-uninstall">卸载</button>'
+            : '<button class="btn btn--ghost" disabled>系统组件</button>'}
+        </div>
+      </li>`).join('');
+  }
+
+  /* ---------------- 弹窗 1：右下角广告（假关闭） ---------------- */
+  function adPopup() {
+    const el = document.createElement('div');
+    el.className = 'dialog dialog--ad';
+    el.style.left = 'auto'; el.style.top = 'auto';
+    el.style.right = '24px'; el.style.bottom = '24px';
+    el.style.transform = 'none';
+    el.style.width = '300px';
+    el.innerHTML = `
+      <div class="dialog__head dialog__head--accent">
+        <span>🎉 恭喜您获得一次抽奖机会</span>
+        <button class="dialog__close" data-fake="1">×</button>
+      </div>
+      <div class="dialog__body">
+        <p><b>您的电脑已 1024 天未体检</b></p>
+        <p style="font-size:12px;color:#888">立即清理可释放 <span class="em">12.8GB</span> 空间</p>
+      </div>
+      <div class="dialog__foot">
+        <button class="btn btn--ghost" data-real-close="1">以后再说</button>
+        <button class="btn btn--primary" data-fake="1">立即体检</button>
+      </div>`;
+    document.querySelector('#dialog-layer').appendChild(el);
+    window.Game.upPopups();
+
+    el.addEventListener('click', (e) => {
+      const t = e.target.closest('button');
+      if (!t) return;
+      if (t.hasAttribute('data-real-close')) { el.remove(); window.Game.downPopups(); UI.toast('弹窗关掉了'); }
+      else { window.Game.addTrust(-1); UI.toast('假关闭：又多弹了一个窗'); adPopup(); }
+    });
+  }
+
+  /* ---------------- 弹窗 2：卸载挽留（语义反转） ---------------- */
+  function retentionStep() {
+    return UI.openDialog({
+      title: '卸载 630安全卫士',
+      accent: 'brand',
+      html: `<p>真的要卸载我吗？我会想你的 🥺</p>
+             <p style="font-size:12px;color:#888">卸载后将失去：木马防护、弹窗拦截、开机加速</p>`,
+      buttons: [
+        { id: 'stay', label: '再想想', kind: 'primary' },
+        { id: 'leave', label: '继续卸载', kind: 'tiny' },
+      ],
+    });
+  }
+
+  async function uninstallFlow() {
+    const a = await retentionStep();
+    if (a === 'stay') { window.Game.addTrust(-1); UI.toast('客户：…你是不是也想让我留着？'); return; }
+
+    const b = await UI.openDialog({
+      title: '卸载原因（必选）',
+      html: '<p>为了给您更好的服务，请选择卸载原因：</p>' +
+            '<select class="input" id="reason"><option>请选择</option><option>我不需要了</option>' +
+            '<option>占用空间太大</option><option>其他</option></select>',
+      buttons: [
+        { id: 'cancel', label: '取消', kind: 'ghost' },
+        { id: 'next', label: '继续卸载', kind: 'tiny' },
+      ],
+    });
+    const reason = document.querySelector('#reason');
+    if (b === 'cancel') return;
+    if (!reason || reason.value === '请选择') { UI.toast('请选择原因后才能继续'); return; }
+
+    const c = await UI.openDialog({
+      title: '正在卸载',
+      closable: false,
+      html: '<p>正在移除 630安全卫士…</p><div class="progress"><i style="width:99%"></i></div><p style="font-size:11px;color:#999">剩余 1 个文件</p>',
+      buttons: [{ id: 'ok', label: '强制结束', kind: 'ghost' }],
+    });
+    if (c === 'ok') window.Game.addPollution(20);
+
+    await UI.openDialog({
+      title: '卸载完成',
+      accent: 'accent',
+      html: '<p>已为您清理 <b>3.2GB</b> 垃圾</p><p style="font-size:12px;color:#888">推荐安装「630安全浏览器」让电脑更快</p>',
+      buttons: [
+        { id: 'install', label: '一键安装', kind: 'primary' },
+        { id: 'done', label: '完成', kind: 'tiny' },
+      ],
+    });
+
+    if (window.Game.state.popups === 0) {
+      window.Game.win('干净利落。阿姨说：小伙子，你比我儿子强。');
+    } else {
+      window.Game.fail('桌面上还留着 ' + window.Game.state.popups + ' 个弹窗，阿姨已经不敢碰鼠标了。');
+    }
+  }
+
+  function bind() {
+    renderList();
+
+    document.querySelector('#real-uninstall').addEventListener('click', uninstallFlow);
+
+    document.querySelectorAll('.win__btn').forEach(b => {
+      b.addEventListener('click', () => {
+        const act = b.getAttribute('data-act');
+        const win = document.querySelector('#client-window');
+        if (act === 'min') win.classList.add('is-min');
+        if (act === 'close') UI.toast('“关闭”按钮已被拦截：请先完成体检');
+      });
+    });
+
+    document.querySelector('[data-open="guard"]').addEventListener('click', () => {
+      document.querySelector('#client-window').classList.remove('is-min');
+    });
+
+    setTimeout(adPopup, 700);
+  }
+
+  document.addEventListener('DOMContentLoaded', bind);
+})();
