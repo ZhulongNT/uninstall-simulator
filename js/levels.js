@@ -32,7 +32,10 @@
     const el = document.createElement('div');
     el.className = 'dialog dialog--ad';
     el.style.left = 'auto'; el.style.top = 'auto';
-    el.style.right = '24px'; el.style.bottom = '24px';
+    const _n = document.querySelectorAll('.dialog--ad').length;
+    el.style.right = (24 + _n * 18) + 'px';
+    el.style.bottom = (24 + _n * 46) + 'px';
+    el.style.zIndex = 100 + _n;
     el.style.transform = 'none';
     el.style.width = '300px';
     el.innerHTML = `
@@ -77,7 +80,8 @@
     const a = await retentionStep();
     if (a === 'stay') { window.Game.addTrust(-1); UI.toast('客户：…你是不是也想让我留着？'); return; }
 
-    const b = await UI.openDialog({
+    let reasonVal = '请选择';
+    const pending = UI.openDialog({
       title: '卸载原因（必选）',
       html: '<p>为了给您更好的服务，请选择卸载原因：</p>' +
             '<select class="input" id="reason"><option>请选择</option><option>我不需要了</option>' +
@@ -87,9 +91,11 @@
         { id: 'next', label: '继续卸载', kind: 'tiny' },
       ],
     });
-    const reason = document.querySelector('#reason');
+    const sel = document.querySelector('#reason');
+    if (sel) sel.addEventListener('change', () => { reasonVal = sel.value; });
+    const b = await pending;
     if (b === 'cancel') return;
-    if (!reason || reason.value === '请选择') { UI.toast('请选择原因后才能继续'); return; }
+    if (reasonVal === '请选择') { UI.toast('请选择原因后才能继续'); return; }
 
     const c = await UI.openDialog({
       title: '正在卸载',
