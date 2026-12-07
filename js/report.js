@@ -57,6 +57,12 @@
                 avg >= 3.2 ? ['合格', '软件是卸掉了，就是过程有点险。'] :
                              ['待提高', '客户没说，但她把鼠标推远了一点。'];
 
+    var CH = { take: ['收下华子', 0], refuse: ['婉拒，先把机器弄好', 1], honest: ['收下但说实话', 2] };
+    var ck = window.Game && Game.__lastChoice;
+    var choiceHtml = (ck && CH[ck])
+      ? '<p class="rep-choice">人情账：王哥塞来的那包烟 —— ' + CH[ck][0] +
+        (CH[ck][1] ? '（口碑 +' + CH[ck][1] + '）' : '（口碑 ±0）') + '</p>'
+      : '';
     var el = document.createElement('div');
     el.className = 'report-layer';
     el.innerHTML =
@@ -77,6 +83,7 @@
           '<p>① ' + RULES.uninstall + '</p>' +
           '<p>② ' + RULES.download + '</p>' +
           '<p>③ ' + RULES.unzip + '</p></div>' +
+        choiceHtml +
         '<div class="rep-foot">' +
           '<span class="rep-seal">已检</span>' +
           '<span class="rep-sign">检修人：________________　（签字）</span>' +

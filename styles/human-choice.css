@@ -1,0 +1,74 @@
+/* human-choice.css —— 结局前的微信对话场景
+   刻意的年代对照：桌面是 2010 的拟物软件，结局却发生在 2026 的手机微信里。
+   玩家前一秒还在跟"全家桶"搏斗，下一秒要决定怎么收一包烟。 */
+
+.wx-layer{
+  position: fixed; inset: 0; z-index: 9800;
+  display: grid; place-items: center;
+  background: rgba(10,12,16,.72);
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  transition: opacity .3s ease;
+}
+.wx-layer.is-out{ opacity: 0; }
+
+.wx-card{
+  width: min(380px, 92vw); height: min(560px, 86vh);
+  display: flex; flex-direction: column;
+  background: #ededed; border-radius: 10px; overflow: hidden;
+  box-shadow: 0 18px 50px rgba(0,0,0,.45);
+}
+
+.wx-head{
+  height: 48px; flex: 0 0 48px; display: flex; align-items: center; gap: 8px;
+  padding: 0 12px; background: #ededed; border-bottom: 1px solid #dcdcdc;
+}
+.wx-back{ font-size: 24px; line-height: 1; color: #333; }
+.wx-head b{ font-size: 15px; color: #111; font-weight: 600; }
+.wx-head em{ font-style: normal; font-size: 11px; color: #9a9a9a; margin-left: auto; }
+
+.wx-body{
+  flex: 1; overflow-y: auto; padding: 14px 12px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.wx-row{ display: flex; align-items: flex-start; gap: 8px; }
+.wx-row--me{ flex-direction: row-reverse; }
+.wx-avatar{
+  width: 32px; height: 32px; flex: 0 0 32px; border-radius: 4px;
+  background: #6b7a8f; color: #fff; font-size: 13px;
+  display: grid; place-items: center;
+}
+.wx-bubble{
+  max-width: 74%; padding: 8px 11px; border-radius: 6px;
+  font-size: 14px; line-height: 1.55; color: #161616; background: #fff;
+  box-shadow: 0 1px 1px rgba(0,0,0,.06); position: relative;
+  animation: wxIn .22s ease-out;
+}
+.wx-row--me .wx-bubble{ background: #95ec69; }
+.wx-bubble::before{
+  content: ""; position: absolute; top: 11px; left: -5px;
+  border: 5px solid transparent; border-right-color: #fff; border-left: 0;
+}
+.wx-row--me .wx-bubble::before{
+  left: auto; right: -5px;
+  border-right: 0; border-left: 5px solid #95ec69;
+}
+@keyframes wxIn{ from{ opacity: 0; transform: translateY(6px); } to{ opacity: 1; transform: none; } }
+
+.wx-foot{
+  flex: 0 0 auto; padding: 10px 12px 14px;
+  display: flex; flex-direction: column; gap: 6px;
+  background: #f7f7f7; border-top: 1px solid #e2e2e2;
+}
+.wx-foot::before{
+  content: "选择回复"; font-size: 10px; color: #9a9a9a; letter-spacing: .06em;
+}
+.wx-opt{
+  width: 100%; padding: 9px 13px; text-align: left;
+  font: 13px/1.4 "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #161616; background: #fff;
+  border: 1px solid #d9d9d9; border-radius: 15px; cursor: pointer;
+}
+.wx-opt:hover{ border-color: #07c160; color: #06a552; }
+.wx-opt:focus-visible{ outline: 2px solid #07c160; outline-offset: 1px; }
+.wx-opt i{ display: block; font-style: normal; font-size: 11px; color: #9a9a9a; margin-top: 2px; }
+.wx-opt.is-locked{ background: #f2f2f2; color: #9a9a9a; cursor: not-allowed; border-style: dashed; }
