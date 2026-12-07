@@ -1,0 +1,299 @@
+/* skin-630.css —— 2010 国产安全软件写实皮肤（最后加载）
+   原皮肤是 2024 SaaS 风：大圆角、大留白、单一蓝、雅黑13px、emoji 图标，
+   和手绘壁纸/来电卡不在同一个世界 → 就是"slop 感"的来源。
+   这里换成真实 2010-2013 国产卫士的视觉语法。 */
+
+#client-window, #client-window *{
+  font-family: "宋体", SimSun, "Microsoft YaHei", sans-serif;
+  letter-spacing: 0;
+}
+
+/* ---------- 窗口框：0 圆角 + 1px 硬边 + 短阴影 ---------- */
+#client-window{
+  border-radius: 0;
+  border: 1px solid #4a6d94;
+  box-shadow: 0 3px 0 rgba(0,0,0,.18), 0 10px 26px rgba(0,0,0,.45);
+  background: #fff;
+  overflow: hidden;
+}
+
+/* ---------- 标题栏：蓝渐变 + 底部深色缝 ---------- */
+#client-window .win__titlebar{
+  height: 28px;
+  padding: 0 6px 0 8px;
+  background: linear-gradient(#3a86d8 0%, #1a5ba8 52%, #114a8c 53%, #0d3f7a 100%);
+  border-bottom: 1px solid #072f5e;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45);
+}
+#client-window .win__title{
+  font: 700 12px/1 "宋体", SimSun;
+  color: #fff;
+  text-shadow: 0 1px 0 rgba(0,0,0,.5);
+  letter-spacing: 0;
+}
+#client-window .win__icon img{ width:16px; height:16px; image-rendering: pixelated; }
+#client-window .win__ctrls{ gap: 2px; }
+
+/* 三个方块按钮，拟物高光 */
+#client-window .win__btn{
+  width: 24px; height: 18px;
+  border: 1px solid #7e9cbb; border-radius: 2px;
+  background: linear-gradient(#fdfefe, #dbe6f3 55%, #cfdcee);
+  box-shadow: inset 0 1px 0 #fff;
+  color: #12456f; font: 700 11px/1 Tahoma, "宋体";
+}
+#client-window .win__btn:hover{ background: linear-gradient(#ffffff, #e9f2ff 55%, #dbe8fb); border-color:#5f89b3; }
+#client-window .win__btn--close:hover,
+#client-window .win__btn--close:active{ background: linear-gradient(#ff8c6b, #cf2f0c); border-color:#961f06; color:#fff; }
+
+/* ---------- 主体三栏 ---------- */
+#client-window .win__body{ background: #fff; }
+
+/* 左侧导航：浅蓝渐变 + 选中项白底橙条 */
+#client-window .side{
+  width: 120px;
+  background: linear-gradient(#f2f8ff, #dfeaf8);
+  border-right: 1px solid #c2d3e6;
+  padding: 4px 0 0;
+}
+#client-window .side__item{
+  height: 34px; line-height: 34px;
+  padding-left: 30px;
+  font-size: 12px; color: #1c4d7d;
+  border-top: 1px solid transparent;
+  border-bottom: 1px solid transparent;
+  position: relative;
+}
+#client-window .side__item::before{
+  content: ""; position: absolute; left: 11px; top: 11px;
+  width: 9px; height: 9px;
+  border: 1px solid #8fb4d6; border-radius: 1px;
+  background: linear-gradient(#fff, #dce9f7);
+}
+#client-window .side__item:hover{ background: rgba(255,255,255,.65); }
+#client-window .side__item.is-active{
+  background: #fff;
+  border-top-color: #c2d3e6; border-bottom-color: #c2d3e6;
+  font-weight: 700; color: #0d3f7a;
+  box-shadow: inset 3px 0 0 #f57c00;
+}
+#client-window .side__item.is-active::before{ background: linear-gradient(#ffb347, #ef7a00); border-color:#c35c00; }
+#client-window .side__badge{
+  margin: 10px 8px 0; padding: 5px 6px;
+  font-size: 11px; line-height: 1.3; color: #fff; text-align: center;
+  background: linear-gradient(#f2564a, #c22d18);
+  border: 1px solid #8f1f0d; border-radius: 2px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35);
+}
+
+/* ---------- 工具条：28px 渐变条 + 12px 宋体 ---------- */
+#client-window .panel__head{
+  height: 28px; padding: 0 10px;
+  background: linear-gradient(#f7fbff, #e6eff9);
+  border-bottom: 1px solid #c2d3e6;
+  font-size: 12px; color: #17364f;
+}
+#client-window .panel__hint{
+  font-size: 11px; color: #a15c00;
+  background: #fff6e5; border: 1px solid #f0d49a;
+  border-radius: 2px; padding: 1px 6px;
+}
+
+/* ---------- 列表：38px 密排 + 点线分隔 + 通栏悬停 ---------- */
+#client-window .app-list{ padding: 0; }
+#client-window .app-row{
+  height: 38px; padding: 0 10px;
+  border-bottom: 1px dotted #dfe6ee;
+  background: #fff;
+}
+#client-window .app-row:nth-child(even){ background: #f8fbff; }
+#client-window .app-row:hover{ background: #eaf4ff; }
+#client-window .app-row__icon{ width: 24px; height: 24px; font-size: 0; }
+#client-window .app-row__icon img{
+  width: 24px; height: 24px; image-rendering: pixelated; display: block;
+}
+#client-window .app-row__meta{ gap: 1px; }
+#client-window .app-row__name{ font-size: 12px; color: #15253a; line-height: 1.3; }
+#client-window .app-row__sub{
+  font: 11px/1.3 Tahoma, "宋体"; color: #7b8b9c;
+}
+
+/* ---------- 按钮：22px 高，1px 边框 + 顶部内高光 ---------- */
+#client-window .btn,
+#client-window .dialog .btn{
+  height: 24px; padding: 0 12px;
+  border: 1px solid #93aecb; border-radius: 2px;
+  background: linear-gradient(#fdfefe, #e8eff8 55%, #dde8f5);
+  box-shadow: inset 0 1px 0 #fff;
+  font-size: 12px; color: #17405f;
+}
+#client-window .btn:hover,
+#client-window .dialog .btn:hover{ background: linear-gradient(#ffffff, #f0f7ff 55%, #e2eefc); border-color:#5f89b3; }
+#client-window .btn:active,
+#client-window .dialog .btn:active{ box-shadow: inset 0 1px 3px rgba(0,0,0,.22); background:#dbe7f5; }
+
+/* 主行动：橙（唯一高饱和暖色，作视觉锚点） */
+#client-window .btn--primary,
+#client-window .dialog .btn--primary{
+  height: 26px; padding: 0 16px;
+  border: 1px solid #c96100; border-radius: 2px;
+  background: linear-gradient(#ffc25e, #f79121 52%, #ef7d05);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 1px 0 rgba(0,0,0,.12);
+  color: #4a2400; font-weight: 700; font-size: 12px;
+  text-shadow: 0 1px 0 rgba(255,255,255,.45);
+}
+#client-window .btn--primary:hover,
+#client-window .dialog .btn--primary:hover{ background: linear-gradient(#ffd07b, #fba03a 52%, #f88b12); }
+
+/* "卸载"按钮：保持次要（恶作剧的一部分），但必须可辨 */
+#client-window .btn--tiny{
+  height: 22px; padding: 0 10px;
+  border: 1px solid #9aa9b8; border-radius: 2px;
+  background: linear-gradient(#ffffff, #eff2f6);
+  box-shadow: inset 0 1px 0 #fff;
+  color: #33495e; font-size: 12px;
+}
+#client-window .app-row:hover .btn--tiny{
+  border-color: #7d93a8;
+  background: linear-gradient(#fff, #e8eef6);
+}
+#client-window .btn--tiny:hover{ border-color: #f57c00; color: #a34b00; background: linear-gradient(#fffdf5, #ffeed6); }
+#client-window .btn[disabled], #client-window .btn--ghost[disabled]{
+  border-color: #d5dde5; color: #9aa6b2; background: #f4f7fa; box-shadow: none;
+}
+#client-window .btn:focus-visible,
+#client-window .dialog .btn:focus-visible{
+  outline: 2px solid #f57c00; outline-offset: 1px;
+}
+
+/* ---------- 状态栏：三段式浅蓝条 ---------- */
+#client-window .win__status{
+  height: 24px; padding: 0 10px;
+  background: linear-gradient(#f4f9ff, #e2ecf8);
+  border-top: 1px solid #c2d3e6;
+  font-size: 11px; color: #5d7387;
+}
+#client-window .win__status span:last-child{ color: #1c5b96; }
+
+/* ---------- 弹窗：同一语法 ---------- */
+.dialog{
+  border: 1px solid #5d7fa3; border-radius: 2px;
+  box-shadow: 0 4px 0 rgba(0,0,0,.12), 0 10px 24px rgba(0,0,0,.4);
+  font-family: "宋体", SimSun, "Microsoft YaHei", sans-serif;
+}
+.dialog__head{
+  height: 26px; padding: 0 6px 0 8px;
+  display: flex; align-items: center;
+  font: 700 12px/1 "宋体", SimSun; color: #fff;
+  text-shadow: 0 1px 0 rgba(0,0,0,.45);
+  background: linear-gradient(#3a86d8, #0f4b8f);
+  border-bottom: 1px solid #072f5e;
+}
+.dialog__head--accent{ background: linear-gradient(#ffb347, #e8720c); border-bottom-color: #a94e00; }
+.dialog__head--danger{ background: linear-gradient(#ea6550, #b62a10); border-bottom-color: #7f1b07; }
+.dialog__close{
+  width: 20px; height: 16px; border: 1px solid #7e9cbb; border-radius: 2px;
+  background: linear-gradient(#fdfefe, #dbe6f3); color: #12456f;
+  font: 700 11px/1 Tahoma; box-shadow: inset 0 1px 0 #fff;
+}
+.dialog__close:hover{ background: linear-gradient(#ff8c6b, #cf2f0c); border-color:#961f06; color:#fff; }
+.dialog__body{ font-size: 12px; line-height: 1.7; color: #1b1b1b; }
+.dialog__body b{ color: #c02a10; }
+.dialog__body .em{ color: #c02a10; font-weight: 700; }
+
+/* 进度条：老式分段填充 */
+.dialog__body .progress{
+  height: 14px; border: 1px solid #9aaec4; border-radius: 2px;
+  background: #fff; box-shadow: inset 0 1px 2px rgba(0,0,0,.15); overflow: hidden;
+}
+.dialog__body .progress i{
+  display: block; height: 100%;
+  background: linear-gradient(#8fd45c, #4f9f22 55%, #3f8717);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55);
+}
+.dialog .input{
+  height: 24px; border: 1px solid #9aaec4; border-radius: 2px;
+  background: #fff; font-size: 12px; color: #1b1b1b;
+}
+
+/* ---------- 桌面图标 / 任务栏：像素图替代 emoji ---------- */
+.desk-icon__img img{ width: 32px; height: 32px; image-rendering: pixelated; display:block; }
+.taskbar__app{ display: inline-flex; align-items: center; gap: 5px; }
+.taskbar__app img{ width: 16px; height: 16px; image-rendering: pixelated; }
+
+/* ---------- 老式滚动条 ---------- */
+#client-window .app-list::-webkit-scrollbar{ width: 14px; }
+#client-window .app-list::-webkit-scrollbar-track{ background: #f2f6fb; border-left: 1px solid #d8e2ed; }
+#client-window .app-list::-webkit-scrollbar-thumb{
+  background: linear-gradient(90deg, #e9f0f8, #cfdcea 45%, #c2d2e3);
+  border: 1px solid #a9bccf; border-radius: 2px;
+}
+
+/* ---------- 收紧行高：真实客户端不会给 44px 的"呼吸感" ---------- */
+#client-window .app-row{
+  display: grid; grid-template-columns: 14px 22px 1fr auto;  /* 勾选 / 图标 / 名称 / 操作 */
+  height: 32px; min-height: 0; padding: 0 8px; gap: 7px;
+}
+#client-window .app-row__icon, #client-window .app-row__icon img{ width: 20px; height: 20px; }
+#client-window .app-row__sub{ font-size: 10px; }
+
+/* ---------- 行首方形复选框 ---------- */
+.row-check{
+  width: 13px; height: 13px; flex: 0 0 13px;
+  position: relative; cursor: pointer;
+  border: 1px solid #8aa2b8; border-radius: 1px;
+  background: linear-gradient(#ffffff, #eef3f9);
+  box-shadow: inset 0 1px 0 #fff;
+}
+.row-check.is-on{
+  background: linear-gradient(#5b9bd8, #2f6ca8);
+  border-color: #24537f;
+}
+.row-check.is-on::after{
+  content: "√"; position: absolute; left: 0; top: -2px;
+  width: 100%; text-align: center;
+  font: 700 11px/13px "宋体", SimSun; color: #fff;
+  text-shadow: 0 1px 0 rgba(0,0,0,.35);
+}
+
+/* ---------- 468×60 促销横幅（列表上方） ---------- */
+#client-window .promo-strip{
+  position: relative; height: 40px; margin: 6px 8px 0;
+  display: flex; align-items: center; gap: 6px; padding: 0 8px;
+  font-size: 11px; color: #8a3b00;
+  background: linear-gradient(#fff8e6, #ffe9b8 55%, #ffd98a);
+  border: 1px solid #e2ac52; border-radius: 2px;
+  box-shadow: inset 0 1px 0 #fffdf6;
+  overflow: hidden;
+}
+#client-window .promo-strip b{ color: #c02a10; font-size: 12px; }
+#client-window .promo-strip__hi{ color: #d3170a; font-weight: 700; }
+#client-window .promo-strip__badge{
+  background: linear-gradient(#ff5a3c, #d81f06); color: #fff;
+  font: 700 10px/16px "宋体", SimSun; padding: 0 5px; border-radius: 2px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.4);
+}
+#client-window .promo-strip__x{
+  margin-left: auto; width: 16px; height: 14px; padding: 0;
+  border: 1px solid #d9a24a; border-radius: 2px;
+  background: linear-gradient(#fff, #ffeccd); color: #8a3b00;
+  font: 700 10px/1 Tahoma; cursor: pointer;
+}
+
+/* ---------- 底部操作条 ---------- */
+#client-window .panel__actions{
+  height: 42px; padding: 0 10px; gap: 8px;
+  display: flex; align-items: center;
+  background: linear-gradient(#f8fbff, #e8f0f9);
+  border-top: 1px solid #c2d3e6;
+  box-shadow: inset 0 1px 0 #fff;
+}
+#client-window .chk-all{
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 12px; color: #17364f; cursor: pointer; user-select: none;
+}
+#client-window .panel__actions-count{ font-size: 11px; color: #6b8299; }
+#client-window .btn--big{
+  height: 28px; padding: 0 22px; margin-left: 4px;
+  font-size: 13px; font-weight: 700;
+}

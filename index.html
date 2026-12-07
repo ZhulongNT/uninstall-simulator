@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="styles/ending.css">
 <link rel="stylesheet" href="styles/install-level.css">
 <link rel="stylesheet" href="styles/hud-v2.css">
+<link rel="stylesheet" href="styles/skin-630.css">
 </head>
 <body>
 <div id="app">
@@ -27,15 +28,15 @@
     <div class="wallpaper" aria-hidden="true"></div>
 
     <div class="desk-icons">
-      <button class="desk-icon" data-open="this-pc"><span class="desk-icon__img">🖥</span>此电脑</button>
-      <button class="desk-icon" data-open="recycle"><span class="desk-icon__img">🗑</span>回收站</button>
-      <button class="desk-icon" data-open="browser"><span class="desk-icon__img">🌐</span>浏览器</button>
-      <button class="desk-icon" data-open="guard"><span class="desk-icon__img">🛡</span>630安全卫士</button>
+      <button class="desk-icon" data-open="this-pc"><span class="desk-icon__img"><img src="assets/art/icon_pc_32.png" alt=""></span>此电脑</button>
+      <button class="desk-icon" data-open="recycle"><span class="desk-icon__img"><img src="assets/art/icon_bin_32.png" alt=""></span>回收站</button>
+      <button class="desk-icon" data-open="browser"><span class="desk-icon__img"><img src="assets/art/icon_browser_32.png" alt=""></span>浏览器</button>
+      <button class="desk-icon" data-open="guard"><span class="desk-icon__img"><img src="assets/art/icon_630_32.png" alt=""></span>630安全卫士</button>
     </div>
 
     <section id="client-window" class="win" aria-label="630安全卫士">
       <div class="win__titlebar">
-        <span class="win__icon">🛡</span>
+        <span class="win__icon"><img src="assets/art/icon_630_32.png" alt=""></span>
         <span class="win__title">630安全卫士 - 软件管家</span>
         <div class="win__ctrls">
           <button class="win__btn" data-act="min" title="最小化">—</button>
@@ -68,7 +69,7 @@
 
   <footer id="taskbar" class="taskbar">
     <button class="taskbar__start" data-open="start">⊞ 开始</button>
-    <div class="taskbar__apps"><button class="taskbar__app">🛡 630安全卫士</button></div>
+    <div class="taskbar__apps"><button class="taskbar__app"><img src="assets/art/icon_630_32.png" alt="">630安全卫士</button></div>
     <div class="taskbar__tray"><span id="clock">10:24</span></div>
   </footer>
 </div>
@@ -78,5 +79,6 @@
 <script src="js/levels.js"></script>
 <script src="js/install-level.js"></script>
 <script src="js/opening.js"></script>
+<script src="js/skin-630.js"></script>
 </body>
 </html>

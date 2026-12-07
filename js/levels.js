@@ -3,18 +3,18 @@
   const $ = (s) => document.querySelector(s);
 
   const APPS = [
-    { name: '630安全卫士', ver: '12.0.0.1632', size: '286MB', icon: '🛡', self: true },
-    { name: '630浏览器', ver: '9.3.1', size: '412MB', icon: '🌐' },
-    { name: '630软件管家', ver: '6.0.2', size: '98MB', icon: '📦' },
-    { name: '5432看图王', ver: '8.1', size: '56MB', icon: '🖼' },
-    { name: '速压压缩', ver: '5.5', size: '34MB', icon: '🗜' },
+    { name: '630安全卫士', ver: '12.0.0.1632', size: '286MB', icon: 'assets/art/icon_630_32.png', self: true },
+    { name: '630浏览器', ver: '9.3.1', size: '412MB', icon: 'assets/art/icon_browser_32.png' },
+    { name: '630软件管家', ver: '6.0.2', size: '98MB', icon: 'assets/art/icon_mgr_32.png' },
+    { name: '5432看图王', ver: '8.1', size: '56MB', icon: 'assets/art/icon_tu_32.png' },
+    { name: '速压压缩', ver: '5.5', size: '34MB', icon: 'assets/art/icon_zip_32.png' },
   ];
 
   function renderList() {
     const ul = $('#app-list');
     ul.innerHTML = APPS.map((a, i) => `
       <li class="app-row" data-i="${i}">
-        <span class="app-row__icon">${a.icon}</span>
+        <span class="app-row__icon"><img src="${a.icon}" alt=""></span>
         <div class="app-row__meta">
           <div class="app-row__name">${a.name}</div>
           <div class="app-row__sub">版本 ${a.ver} · ${a.size}</div>
