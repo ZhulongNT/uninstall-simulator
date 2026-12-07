@@ -8,13 +8,13 @@
   var VISITS = 'us.visits.v1';
   var CLIENTS = [
     {
-      id: 'chen', name: '陈阿姨', img: 'assets/art/portrait_chen.png',
+      id: 'chen', name: '陈阿姨', img: 'assets/art/portrait_chen.jpg',
       meta: '城关镇 · 3 号院 · 63 岁 · 第 1 次找上门',
       line: '小师傅，我这电脑一开机就唱歌，还老弹窗。我孙子说是我点了什么<em>"全家桶"</em>……你能看看不？',
       hint: '她说"你忙你的，我不急"，但她已经打了三次电话了。'
     },
     {
-      id: 'wang', name: '王哥', img: 'assets/art/portrait_wang.png',
+      id: 'wang', name: '王哥', img: 'assets/art/portrait_wang.jpg',
       meta: '步行街 · 王记网吧 · 20 台机 · 老客户',
       line: '兄弟，我这网吧又中招了，客人都说开机先看广告。晚上八点前能搞定不？<em>搞定了有你的好处</em>。',
       hint: '网吧的机器和客户一样，都不太讲道理。'

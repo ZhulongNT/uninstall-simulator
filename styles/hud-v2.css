@@ -52,7 +52,7 @@
 
 /* ---------- 桌面：手绘插画壁纸（混合画风里的"场景层"） ---------- */
 .wallpaper{
-  background-image: url("../assets/art/wallpaper_town.png");
+  background-image: url("../assets/art/wallpaper_town.jpg");
   background-size: cover;
   background-position: 50% 42%;
   filter: saturate(.92) brightness(.78) contrast(1.02);

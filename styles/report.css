@@ -39,7 +39,7 @@
 .report{
   position: relative; width: min(720px, 92vw); max-height: 90vh; overflow: auto;
   padding: 26px 32px 20px;
-  background: #fbf6e9 url("assets/art/paper.png") center/cover no-repeat;
+  background: #fbf6e9 url("assets/art/paper.jpg") center/cover no-repeat;
   border: 1px solid #c9bb98;
   box-shadow: 0 2px 0 rgba(0,0,0,.15), 0 18px 50px rgba(0,0,0,.55);
   color: #2a2418;
