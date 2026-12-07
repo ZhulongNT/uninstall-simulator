@@ -133,10 +133,13 @@
       ],
     });
 
-    if (window.Game.state.popups === 0) {
-      window.Game.win('干净利落。阿姨说：小伙子，你比我儿子强。');
-    } else {
+    /* 第 1 关不再直接结算：阿姨还要你装个看图软件（第 2 关在 install-level.js） */
+    if (window.Game.state.popups > 0) {
       window.Game.fail('桌面上还留着 ' + window.Game.state.popups + ' 个弹窗，阿姨已经不敢碰鼠标了。');
+    } else if (!window.Game.get('installed5432')) {
+      UI.toast('阿姨：光卸不够，我还有个看图软件要装 —— 桌面上的「浏览器」');
+    } else {
+      window.Game.win('干净利落。阿姨说：小伙子，你比我儿子强。');
     }
   }
 

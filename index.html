@@ -8,13 +8,15 @@
 <link rel="stylesheet" href="styles/layout.css">
 <link rel="stylesheet" href="styles/components.css">
 <link rel="stylesheet" href="styles/ending.css">
+<link rel="stylesheet" href="styles/install-level.css">
+<link rel="stylesheet" href="styles/hud-v2.css">
 </head>
 <body>
 <div id="app">
   <header id="hud" class="hud">
     <div class="hud__brand">UNINSTALL <span>SIMULATOR</span></div>
     <div class="hud__meters">
-      <div class="meter" data-meter="trust"><label>客户信任</label><div class="meter__bar"><i></i></div><b>5</b></div>
+      <div class="meter" data-meter="trust"><label>口碑</label><div class="meter__bar"><i></i></div><b>5</b></div>
       <div class="meter" data-meter="pollution"><label>系统污染</label><div class="meter__bar"><i></i></div><b>0</b></div>
       <div class="meter" data-meter="popups"><label>弹窗</label><b>0</b></div>
     </div>
@@ -27,6 +29,7 @@
     <div class="desk-icons">
       <button class="desk-icon" data-open="this-pc"><span class="desk-icon__img">🖥</span>此电脑</button>
       <button class="desk-icon" data-open="recycle"><span class="desk-icon__img">🗑</span>回收站</button>
+      <button class="desk-icon" data-open="browser"><span class="desk-icon__img">🌐</span>浏览器</button>
       <button class="desk-icon" data-open="guard"><span class="desk-icon__img">🛡</span>630安全卫士</button>
     </div>
 
@@ -70,7 +73,10 @@
   </footer>
 </div>
 <script src="js/state.js"></script>
+<script src="js/koubei.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/levels.js"></script>
+<script src="js/install-level.js"></script>
+<script src="js/opening.js"></script>
 </body>
 </html>

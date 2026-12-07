@@ -1,0 +1,179 @@
+/* ============================================================
+   hud-v2.css —— 第二层皮肤（新增，不改 tokens/layout）
+   依据 game-ui-ux：参考分辨率 1280x800 + expand、安全区内缩、
+   焦点可见、事件驱动 HUD、文本最小 12px、图标像素整数缩放
+   ============================================================ */
+
+:root{
+  /* 参考宽度 1280 → 超宽屏最多放到 1.25，窄屏最低 0.78 */
+  --ui-scale: clamp(0.78, calc(100vw / 1280), 1.25);
+}
+
+#app{
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+           env(safe-area-inset-bottom) env(safe-area-inset-left);
+  font-size: calc(12px * var(--ui-scale));
+}
+
+/* ---------- 焦点可见：键盘可达是"素养教学"题材的题眼 ---------- */
+:where(button, a, [tabindex], input):focus-visible{
+  outline: 2px solid #7fc4ff;
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+/* 鼠标 hover 与键盘 focus 必须可区分（skill: focus ≠ hover） */
+.desk-icon:focus-visible{
+  background: rgba(255,255,255,.55);
+  outline: 2px solid #1059a8;
+}
+
+/* ---------- HUD：口碑用"五格"而不是进度条 ---------- */
+.meter[data-meter="trust"] .meter__bar{ display:none; }
+.meter[data-meter="trust"] b{ display:none; }
+
+.pips{ display:flex; gap:3px; align-items:center; }
+.pips i{
+  width:13px; height:13px; border-radius:2px;
+  background:#232c38; box-shadow: inset 0 0 0 1px #39434f;
+  transition: background .2s, box-shadow .2s, transform .2s;
+}
+.pips i.on{
+  background: linear-gradient(#ffd666, #f0a800);
+  box-shadow: inset 0 0 0 1px #b97c00, 0 0 6px rgba(255,183,0,.45);
+}
+.pips i.pop{ animation: pip-pop .35s ease-out; }
+@keyframes pip-pop{ 0%{transform:scale(1)} 45%{transform:scale(1.55)} 100%{transform:scale(1)} }
+.pips__delta{
+  font: 11px/1 var(--f-num); color:#7ee0a0; margin-left:6px; opacity:0;
+  transition: opacity .3s;
+}
+.pips__delta.is-show{ opacity:1; }
+.pips__delta.is-down{ color:#ff8080; }
+
+/* ---------- 桌面：手绘插画壁纸（混合画风里的"场景层"） ---------- */
+.wallpaper{
+  background-image: url("../assets/art/wallpaper_town.png");
+  background-size: cover;
+  background-position: 50% 42%;
+  filter: saturate(.92) brightness(.78) contrast(1.02);
+}
+.wallpaper::after{               /* 让窗口浮起来的压暗 + 暖色罩染 */
+  content:""; position:absolute; inset:0;
+  background:
+    radial-gradient(70% 55% at 50% 45%, rgba(12,18,28,.10) 0%, rgba(12,18,28,.42) 100%),
+    linear-gradient(180deg, rgba(10,14,22,.30) 0%, rgba(10,14,22,.05) 35%, rgba(10,14,22,.30) 100%);
+}
+
+/* 桌面图标：混合画风 → 图标层用像素图，整数倍缩放保持锐利 */
+.desk-icon__img{ display:block; }
+.desk-icon{
+  color:#0f2233; text-shadow:0 1px 0 rgba(255,255,255,.55);
+}
+.desk-icon[data-open="guard"] .desk-icon__img{
+  display:block; width:34px; height:34px; margin:0 auto 2px;
+  background:url("../assets/art/icon_630_64.png") center/contain no-repeat;
+  font-size:0; image-rendering: pixelated;
+}
+/* 窗口标题栏的山寨小图标也换成像素图 */
+.win__icon{
+  width:16px; height:16px; font-size:0; flex:0 0 16px;
+  background:url("../assets/art/icon_630_32.png") center/contain no-repeat;
+  image-rendering: pixelated;
+}
+
+/* ---------- 桌面氛围：假页游广告（点击只弹一句敷衍话） ---------- */
+.desk-clutter{
+  position:absolute; right:16px; top:16px; display:flex; flex-direction:column; gap:10px;
+  align-items:flex-end; pointer-events:none;
+}
+.clutter{
+  pointer-events:auto; position:relative; width:168px; padding:8px 10px 9px;
+  border-radius:6px; cursor:pointer; color:#fff;
+  font: 12px/1.35 var(--f-ui); text-align:left;
+  box-shadow:0 6px 16px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.18);
+  background:linear-gradient(160deg,#ff6a00,#d81b60);
+  animation: clutter-in .5s ease-out backwards;
+}
+.clutter:nth-child(2){ background:linear-gradient(160deg,#7b1fa2,#1565c0); animation-delay:.15s; }
+.clutter:nth-child(3){ background:linear-gradient(160deg,#00897b,#f9a825); animation-delay:.3s; }
+.clutter b{ display:block; font-size:13px; }
+.clutter span{ font-size:10px; opacity:.85; }
+.clutter::after{
+  content:"×"; position:absolute; right:6px; top:3px; font-size:11px; opacity:.6;
+}
+.clutter:hover{ filter:brightness(1.08); }
+@keyframes clutter-in{ from{ transform:translateX(30px); opacity:0 } to{ transform:none; opacity:1 } }
+
+/* ---------- 开场来电卡片 ---------- */
+.call-layer{
+  position:fixed; inset:0; z-index:320; display:grid; place-items:center;
+  background:rgba(8,12,18,.86);
+  animation: fade-in .25s ease-out;
+}
+@keyframes fade-in{ from{opacity:0} to{opacity:1} }
+
+.call-card{
+  width:min(520px, 92vw);
+  background:linear-gradient(180deg,#fbf7ee,#f0e9dc);
+  border-radius:14px; padding:22px 24px 20px;
+  box-shadow:0 24px 60px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.6);
+  color:#2b2b2b;
+  animation: call-in .35s cubic-bezier(.2,.9,.3,1.2);
+}
+@keyframes call-in{ from{ transform:translateY(18px) scale(.97); opacity:0 } to{ transform:none; opacity:1 } }
+
+.call-card__top{ display:flex; gap:16px; align-items:center; }
+.call-card__portrait{
+  width:104px; height:104px; border-radius:50%; object-fit:cover; flex:0 0 104px;
+  box-shadow:0 0 0 3px #fff, 0 6px 18px rgba(0,0,0,.22);
+}
+.call-card__who{ min-width:0; }
+.call-card__kicker{
+  font:11px/1 var(--f-ui); letter-spacing:.18em; color:#9a7b4f; text-transform:uppercase;
+}
+.call-card__name{ font-size:22px; font-weight:700; margin:6px 0 2px; }
+.call-card__meta{ font:12px/1.4 var(--f-ui); color:#7a7266; }
+
+.call-card__line{
+  margin:18px 0 4px; padding:12px 14px; border-radius:10px;
+  background:#fffdf7; border:1px solid #e7dcc6;
+  font-size:15px; line-height:1.6; color:#3a352c;
+}
+.call-card__line em{ color:#b3541e; font-style:normal; }
+
+.call-card__hint{ font:11px/1.5 var(--f-ui); color:#9a9284; margin:10px 2px 0; }
+
+.call-card__foot{ display:flex; gap:10px; justify-content:flex-end; margin-top:14px; }
+.call-btn{
+  font: 600 15px/1 var(--f-ui); padding:12px 22px; border-radius:8px; cursor:pointer;
+  border:1px solid #d9cdb6; background:#fffdf7; color:#4a4438;
+}
+.call-btn:hover{ background:#fff7e6; }
+.call-btn--primary{
+  border-color:#1f7a3f; color:#fff;
+  background:linear-gradient(180deg,#34a853,#1f7a3f);
+  box-shadow:0 6px 14px rgba(31,122,63,.35);
+}
+.call-btn--primary:hover{ filter:brightness(1.06); }
+
+/* ---------- 结算卡增强：口碑变化 + "这一单学会的规则" ---------- */
+.end-card__koubei{
+  display:flex; align-items:center; gap:8px; justify-content:center;
+  margin:10px 0 2px; font: 12px/1 var(--f-ui); color:#6d6455;
+}
+.end-card__koubei b{ font-family:var(--f-num); font-size:15px; color:#2f2a22; }
+.end-card__rule{
+  margin:14px auto 0; max-width:420px; padding:10px 14px; border-radius:8px;
+  background:rgba(255,240,200,.55); border:1px dashed #d8c79a;
+  font-size:13px; line-height:1.6; color:#4a4232; text-align:left;
+}
+.end-card__rule span{ display:block; font:10px/1 var(--f-ui); letter-spacing:.14em; color:#a08a5c; margin-bottom:6px; }
+
+/* ---------- 窄屏：HUD 折叠，保证 12px 可读 ---------- */
+@media (max-width: 720px){
+  .hud{ gap:10px; padding:0 10px; }
+  .hud__task{ display:none; }
+  .meter label{ display:none; }
+  .desk-clutter{ display:none; }
+  .call-card__portrait{ width:76px; height:76px; flex-basis:76px; }
+}

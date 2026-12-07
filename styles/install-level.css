@@ -1,0 +1,113 @@
+/* install-level.css —— 第 2 关：安装任务（浏览器 / 搜索页 / 下载站 / 官网） */
+/* 视觉参考真实国产下载站与搜索结果页，但品牌一律虚构（兔兔下载站 / 搜一下），不指向任何真实产品。 */
+
+.bw{
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:min(760px,94vw); height:min(560px,84vh);
+  background:#fff; border:1px solid #d5d9e0; border-radius:8px;
+  box-shadow:0 18px 48px rgba(16,24,40,.28);
+  display:flex; flex-direction:column; overflow:hidden; z-index:60;
+}
+.bw[hidden]{display:none;}
+
+/* ---- 标题栏 / 地址栏 ---- */
+.bw__bar{display:flex; align-items:center; gap:8px; padding:6px 8px; background:#f2f4f7; border-bottom:1px solid #e3e6eb;}
+.bw__dots{display:flex; gap:5px;}
+.bw__dot{width:9px; height:9px; border-radius:50%; background:#d9dde3;}
+.bw__dot:nth-child(1){background:#ff5f57}.bw__dot:nth-child(2){background:#febc2e}.bw__dot:nth-child(3){background:#28c840}
+.bw__nav{display:flex; gap:4px;}
+.bw__nav button{border:0;background:transparent;font-size:13px;color:#667085;cursor:pointer;padding:2px 6px;border-radius:4px}
+.bw__nav button:hover{background:#e6e9ee}
+.bw__url{flex:1; display:flex; align-items:center; gap:6px; background:#fff; border:1px solid #dfe3e8; border-radius:14px; padding:3px 10px; font-size:12px; color:#475467;}
+.bw__url .lock{color:#12b76a}
+.bw__close{border:0;background:transparent;font-size:15px;color:#98a2b3;cursor:pointer}
+
+.bw__view{flex:1; overflow:auto; background:#fff; position:relative}
+
+/* ---- 通用：搜索页 ---- */
+.sp{min-height:100%;}
+.sp__top{padding:22px 0 10px; text-align:center; border-bottom:1px solid #eef0f3; background:#fff;}
+.sp__logo{font-size:26px; font-weight:800; letter-spacing:-1px; color:#2b5cff;}
+.sp__logo i{font-style:normal; color:#ff6a00}
+.sp__search{display:flex; width:min(520px,86%); margin:10px auto 0; border:2px solid #2b5cff; border-radius:8px; overflow:hidden;}
+.sp__search input{flex:1; border:0; outline:0; padding:8px 10px; font-size:14px; color:#1d2129;}
+.sp__search button{border:0; background:#2b5cff; color:#fff; padding:0 18px; font-size:14px; cursor:pointer}
+.sp__stat{padding:10px 26px 4px; font-size:12px; color:#98a2b3;}
+
+.sr{padding:14px 26px 6px; border-bottom:1px solid #f2f3f5; cursor:pointer; position:relative}
+.sr:hover{background:#fafbff}
+.sr__title{font-size:16px; color:#2440b3; line-height:1.45; margin-bottom:3px}
+.sr__title em{font-style:normal; color:#c00}
+.sr__url{font-size:12px; color:#12a150; margin-bottom:3px}
+.sr__text{font-size:13px; color:#5b6472; line-height:1.6}
+.sr__tag{display:inline-block; font-size:10px; color:#fff; background:#2b5cff; border-radius:2px; padding:0 4px; vertical-align:2px; margin-left:4px}
+.sr__ad{position:absolute; right:14px; bottom:8px; font-size:10px; color:#b0b7c3}
+.sr--ad .sr__title{color:#2440b3}
+.sr--ad::before{content:"广告"; position:absolute; right:14px; top:12px; font-size:10px; color:#fff;
+  background:#d8dde5; border-radius:2px; padding:0 4px;}
+
+/* 小尺寸下载站卡片外观（搜索结果里的富摘要） */
+.sr__dl{display:flex; gap:14px; margin-top:8px; padding:10px 12px; border:1px solid #eceff3; border-radius:6px; background:#fcfcfd;}
+.sr__dl-icon{width:46px;height:46px;border-radius:8px;background:#eaf0ff;display:grid;place-items:center;font-size:24px}
+.sr__dl-spec{font-size:12px;color:#667085;line-height:1.7}
+.sr__dl-spec b{color:#344054;font-weight:600}
+.sr__dl-btns{display:flex;gap:6px;margin-top:6px;align-items:center}
+.mini-btn{font-size:11px;padding:3px 10px;border-radius:3px;border:1px solid transparent;cursor:pointer}
+.mini-btn--safe{background:#ff6a00;color:#fff}
+.mini-btn--plain{background:#f2f4f7;color:#475467;border-color:#d0d5dd}
+
+/* ---- 三方下载站 ---- */
+.dls{font-size:13px; color:#333;}
+.dls__head{display:flex; align-items:center; justify-content:space-between; padding:8px 14px; background:#fff; border-bottom:2px solid #ff6a00;}
+.dls__logo{font-size:17px;font-weight:800;color:#ff6a00}
+.dls__logo span{color:#333}
+.dls__kw{font-size:11px;color:#98a2b3}
+.dls__body{display:flex; gap:14px; padding:14px;}
+.dls__main{flex:1; min-width:0}
+.dls__h1{font-size:18px; color:#222; margin-bottom:10px; font-weight:700}
+.dls__spec{width:100%; border-collapse:collapse; font-size:12px; margin-bottom:12px}
+.dls__spec td{padding:4px 8px; border:1px solid #eef0f3; color:#555}
+.dls__spec td:nth-child(odd){background:#fafbfc; color:#888; width:70px}
+.dls__btns{display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding:12px; background:#fff8f2; border:1px dashed #ffc89a; border-radius:6px}
+.big-dl{background:linear-gradient(180deg,#ff8a3d,#ff6a00); color:#fff; border:0; border-radius:5px;
+  padding:12px 34px; font-size:16px; font-weight:700; cursor:pointer; box-shadow:0 2px 0 #d95a00;}
+.big-dl:hover{filter:brightness(1.05)}
+.dl-note{font-size:11px; color:#c26a2b}
+.dl-alt{font-size:12px; color:#2b5cff; text-decoration:underline; cursor:pointer}
+.dl-alt--muted{color:#98a2b3; text-decoration:none; font-size:11px}
+.dls__side{width:190px; flex:0 0 190px}
+.ad-box{border:1px solid #eef0f3; border-radius:4px; padding:8px; margin-bottom:10px; background:#fff}
+.ad-box h4{font-size:12px; color:#ff6a00; margin:0 0 6px}
+.ad-box p{font-size:11px; color:#667085; line-height:1.7; margin:0}
+.ad-box .fake-link{color:#2b5cff; font-size:11px; cursor:pointer}
+
+/* ---- 官网 ---- */
+.ofc{padding:40px 30px; text-align:center; background:linear-gradient(180deg,#f7faff,#fff 60%);}
+.ofc__logo{font-size:22px;font-weight:800;color:#1d4ed8}
+.ofc__h1{font-size:26px; margin:14px 0 6px; color:#101828}
+.ofc__sub{font-size:13px; color:#667085; margin-bottom:22px}
+.ofc__btn{background:#1d4ed8; color:#fff; border:0; border-radius:6px; padding:12px 40px; font-size:15px; cursor:pointer}
+.ofc__btn:hover{background:#1a44bd}
+.ofc__meta{margin-top:14px; font-size:11px; color:#98a2b3}
+.ofc__mirror{margin-top:10px; font-size:12px; color:#1d4ed8; text-decoration:underline; cursor:pointer}
+.ofc__changelog{max-width:520px; margin:26px auto 0; text-align:left; font-size:12px; color:#667085; line-height:1.9}
+.ofc__changelog b{color:#344054}
+.ofc__badge{display:inline-block;font-size:10px;color:#027a48;background:#ecfdf3;border:1px solid #abefc6;border-radius:10px;padding:1px 8px;margin-left:6px}
+
+/* ---- 安装向导 ---- */
+.wiz{font-size:13px; color:#344054}
+.wiz__step{font-size:11px; color:#98a2b3; margin-bottom:8px}
+.wiz__path{display:flex; gap:6px; margin:8px 0 14px}
+.wiz__path input{flex:1; border:1px solid #d0d5dd; border-radius:4px; padding:5px 8px; font-size:12px; color:#475467}
+.wiz__bundle{border:1px solid #eef0f3; border-radius:6px; padding:8px 10px; background:#fcfcfd}
+.wiz__bundle-h{font-size:11px; color:#98a2b3; margin-bottom:6px; display:flex; justify-content:space-between}
+.wiz__bundle label{display:flex; align-items:center; gap:6px; font-size:11px; color:#667085; line-height:2}
+.wiz__bundle input[type=checkbox]{width:12px;height:12px}
+.wiz__tip{font-size:10px; color:#b0b7c3; margin-top:4px}
+
+/* ---- 下载进度 ---- */
+.dlprog__name{font-size:12px; color:#475467; word-break:break-all}
+.dlprog__meta{display:flex; justify-content:space-between; font-size:11px; color:#98a2b3; margin-top:6px}
+
+/* ---- 桌面新增图标 ---- */
+.desk-icon--ghost{opacity:.95}
