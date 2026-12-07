@@ -121,7 +121,7 @@
     }, 100);
     const c = await pendingProgress;
     if (c === 'auto') UI.toast('耐心有回报：一个文件都没残留');
-    if (c === 'ok') window.Game.addPollution(20);
+    if (c === 'ok') { window.Game.addPollution(20); window.Game.set('forceUninstall', true); }
 
     await UI.openDialog({
       title: '卸载完成',

@@ -1,0 +1,93 @@
+/* report.css —— 右键菜单（2010 Windows 风格）+ 压缩包列表 + 结局体检报告卡 */
+
+/* ---------- 经典右键菜单 ---------- */
+.ctx-menu{
+  position: fixed; z-index: 9000; min-width: 176px; padding: 2px;
+  background: #f5f5f5; border: 1px solid #a0a0a0;
+  box-shadow: 2px 2px 3px rgba(0,0,0,.28);
+  font: 12px/1 "宋体", SimSun; color: #1b1b1b;
+}
+.ctx-item{ padding: 6px 22px 6px 26px; cursor: default; white-space: nowrap; }
+.ctx-item:hover{ background: #316ac5; color: #fff; }
+.ctx-item--bold{ font-weight: 700; }
+.ctx-item--muted{ color: #9aa0a6; }
+.ctx-sep{ height: 0; margin: 3px 2px; border-top: 1px solid #dcdcdc; }
+
+/* ---------- 压缩包内容列表 ---------- */
+.zip-list{
+  border: 1px solid #d7dee7; background: #fff; margin: 4px 0 8px;
+  font: 12px/1 "宋体", SimSun;
+}
+.zip-row{
+  display: flex; align-items: center; gap: 8px;
+  height: 30px; padding: 0 8px; border-bottom: 1px dotted #e2e8f0; cursor: default;
+}
+.zip-row:last-child{ border-bottom: 0; }
+.zip-row img{ width: 18px; height: 18px; image-rendering: pixelated; }
+.zip-row span{ flex: 1; }
+.zip-row em{ font: 11px/1 Tahoma; color: #7b8b9c; font-style: normal; }
+.zip-row[data-id]:hover{ background: #316ac5; color: #fff; }
+.zip-row[data-id]:hover em{ color: #dbe7f7; }
+
+/* ---------- 结局：纸质体检报告 ---------- */
+.report-layer{
+  position: fixed; inset: 0; z-index: 9900;
+  display: grid; place-items: center;
+  background: rgba(10,12,16,.74);
+  font-family: "宋体", SimSun, "Microsoft YaHei", sans-serif;
+}
+.report{
+  position: relative; width: min(720px, 92vw); max-height: 90vh; overflow: auto;
+  padding: 26px 32px 20px;
+  background: #fbf6e9 url("assets/art/paper.png") center/cover no-repeat;
+  border: 1px solid #c9bb98;
+  box-shadow: 0 2px 0 rgba(0,0,0,.15), 0 18px 50px rgba(0,0,0,.55);
+  color: #2a2418;
+}
+.report::after{  /* 纸的暖色叠加，压住照片感 */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(rgba(255,250,235,.55), rgba(255,248,228,.62));
+}
+.report > *{ position: relative; z-index: 1; }
+
+.rep-head{ text-align: center; padding-bottom: 10px; border-bottom: 3px double #c2b291; }
+.rep-title{ font-size: 24px; font-weight: 700; letter-spacing: .14em; color: #2b2416; }
+.rep-sub{ margin-top: 6px; font-size: 11px; color: #7c6b4c; letter-spacing: .04em; }
+
+.rep-grade{
+  display: flex; align-items: baseline; gap: 12px;
+  margin: 14px 0 6px; padding: 8px 12px;
+  background: rgba(255,255,255,.42);
+  border: 1px dashed #c8b98f;
+}
+.rep-grade b{ font-size: 24px; letter-spacing: .1em; color: #a3421c; }
+.rep-grade span{ font-size: 12px; color: #4a3f2a; flex: 1; }
+.rep-grade em{ font: 700 12px/1 Tahoma, "宋体"; color: #7c6b4c; font-style: normal; }
+
+.rep-list{ list-style: none; margin: 8px 0 0; padding: 0; }
+.rep-list li{
+  display: grid; grid-template-columns: 74px 82px 1fr; align-items: center; gap: 8px;
+  padding: 7px 0; border-bottom: 1px dotted #d5c8a8; font-size: 13px;
+}
+.rep-name{ font-weight: 700; color: #3a3020; }
+.rep-stars i{ font-style: normal; font-size: 14px; color: #d9cfb4; letter-spacing: 1px; }
+.rep-stars i.on{ color: #c8862a; }
+.rep-note{ font-size: 12px; color: #7c6b4c; }
+
+.rep-rules{
+  margin-top: 12px; padding: 9px 12px;
+  background: rgba(255,255,255,.4); border: 1px solid #d5c8a8;
+}
+.rep-rules b{ display: block; font-size: 12px; letter-spacing: .08em; color: #8a3b10; margin-bottom: 4px; }
+.rep-rules p{ margin: 3px 0; font-size: 13px; line-height: 1.75; }
+
+.rep-foot{ display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+.rep-seal{
+  width: 58px; height: 58px; display: grid; place-items: center;
+  border: 3px solid #b23a2a; border-radius: 4px;
+  color: #b23a2a; font-weight: 700; font-size: 15px; letter-spacing: .08em;
+  transform: rotate(-11deg); opacity: .82;
+}
+.rep-sign{ font-size: 11px; color: #7c6b4c; letter-spacing: .04em; }
+.rep-actions{ display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+.rep-actions .btn{ font-family: "宋体", SimSun; }

@@ -200,7 +200,9 @@
 
     p.then(() => {
       clearInterval(iv);
+      window.Game.set('dl_kind', kind);
       if (conf.unit === 'KB') runInstaller('downloader');
+      else if (kind === 'plain') window.UnzipLevel.drop();   /* 三方普通下载给的是压缩包 */
       else runInstaller('clean');
     });
   }
@@ -295,6 +297,7 @@
 
     if (mode === 'bundle') {
       const n = picked == null ? 4 : picked;
+      window.Game.set('bundle_picked', n);
       window.Game.addPollution(10 + n * 3);
       if (n > 0) window.Game.addTrust(-1);
       if (n >= 2) { window.Game.upPopups(); window.Game.upPopups(); }
@@ -407,5 +410,5 @@
   }
 
   document.addEventListener('DOMContentLoaded', bind);
-  window.InstallLevel = { open: renderSearch, uninstall: uninstall5432 };
+  window.InstallLevel = { open: renderSearch, uninstall: uninstall5432, install: runInstaller };
 })();
