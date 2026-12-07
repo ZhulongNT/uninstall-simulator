@@ -46,11 +46,11 @@
 .wx-row--me .wx-bubble{ background: #95ec69; }
 .wx-bubble::before{
   content: ""; position: absolute; top: 11px; left: -5px;
-  border: 5px solid transparent; border-right-color: #fff; border-left: 0;
+  border: 7px solid transparent; border-right-color: #fff; border-left: 0;
 }
 .wx-row--me .wx-bubble::before{
   left: auto; right: -5px;
-  border-right: 0; border-left: 5px solid #95ec69;
+  border-right: 0; border-left: 7px solid #95ec69;
 }
 @keyframes wxIn{ from{ opacity: 0; transform: translateY(6px); } to{ opacity: 1; transform: none; } }
 
@@ -72,3 +72,14 @@
 .wx-opt:focus-visible{ outline: 2px solid #07c160; outline-offset: 1px; }
 .wx-opt i{ display: block; font-style: normal; font-size: 11px; color: #9a9a9a; margin-top: 2px; }
 .wx-opt.is-locked{ background: #f2f2f2; color: #9a9a9a; cursor: not-allowed; border-style: dashed; }
+
+/* 输入栏：让"这是微信"这件事成立（不参与交互，选项即回复） */
+.wx-inputbar{
+  flex: 0 0 46px; display: flex; align-items: center; gap: 8px;
+  padding: 0 12px; background: #f7f7f7; border-top: 1px solid #e2e2e2;
+}
+.wx-inp{
+  flex: 1; height: 32px; padding: 0 10px; display: flex; align-items: center;
+  background: #fff; border-radius: 5px; font-size: 12px; color: #b0b0b0;
+}
+.wx-plus{ font-size: 20px; color: #6a6a6a; line-height: 1; }

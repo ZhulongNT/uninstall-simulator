@@ -42,7 +42,8 @@
       card.innerHTML =
         '<div class="wx-head"><span class="wx-back">‹</span><b>王哥</b><em>城关镇 · 网吧</em></div>' +
         '<div class="wx-body"></div>' +
-        '<div class="wx-foot"></div>';
+        '<div class="wx-foot"></div>' +
+        '<div class="wx-inputbar"><span class="wx-inp">回复 王哥</span><span class="wx-plus">+</span></div>';
       layer.appendChild(card);
       document.body.appendChild(layer);
       var body = card.querySelector('.wx-body');
